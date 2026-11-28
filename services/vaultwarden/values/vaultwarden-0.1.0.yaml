@@ -24,5 +24,7 @@ publicBasicAuth:
   enabled: false
 legacyIngress:
   host: keys.yhzone.top
+  hostAliases:
+  - keys.bzip.tech
   expose: true
   publishDNS: true
