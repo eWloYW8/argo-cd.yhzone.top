@@ -1,0 +1,62 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: letsencrypt-ali-sas-ip
+  namespace: public-network
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    profile: shortlived
+    privateKeySecretRef:
+      name: letsencrypt-ali-sas-ip-account
+    solvers:
+    - selector:
+        dnsNames:
+        - 101.37.69.162
+      http01:
+        ingress:
+          # Port 80 reaches the solver directly through the Service below.
+          ingressClassName: acme-http01-direct
+          serviceType: ClusterIP
+          podTemplate:
+            metadata:
+              labels:
+                networking.yhzone.top/http01: ali-sas-ip
+            spec:
+              nodeSelector:
+                kubernetes.io/hostname: ali-sas
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ali-sas-ip-http01
+  namespace: public-network
+spec:
+  # Alibaba Cloud maps the public IPv4 to this address on ali-sas.
+  externalIPs:
+  - 172.26.8.218
+  externalTrafficPolicy: Local
+  selector:
+    networking.yhzone.top/http01: ali-sas-ip
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8089
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ali-sas-ip
+  namespace: public-network
+spec:
+  secretName: ali-sas-ip-tls
+  issuerRef:
+    name: letsencrypt-ali-sas-ip
+    kind: Issuer
+  ipAddresses:
+  - 101.37.69.162
+  renewBefore: 72h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
