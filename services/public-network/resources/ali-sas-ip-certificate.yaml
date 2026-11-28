@@ -22,9 +22,6 @@ spec:
             metadata:
               labels:
                 networking.yhzone.top/http01: ali-sas-ip
-            spec:
-              nodeSelector:
-                kubernetes.io/hostname: ali-sas
 ---
 apiVersion: v1
 kind: Service
@@ -35,7 +32,6 @@ spec:
   # Alibaba Cloud maps the public IPv4 to this address on ali-sas.
   externalIPs:
   - 172.26.8.218
-  externalTrafficPolicy: Local
   selector:
     networking.yhzone.top/http01: ali-sas-ip
   ports:
