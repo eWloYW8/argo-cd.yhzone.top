@@ -54,7 +54,7 @@ def calculate(ingresses, services, slices, nodes, addresses, gateway_nodes, cert
     endpoint_nodes = {}
     for s in slices:
         key = (s['metadata']['namespace'], s['metadata'].get('labels', {}).get('kubernetes.io/service-name'))
-        for e in s.get('endpoints', []):
+        for e in s.get('endpoints') or []:
             n = e.get('nodeName')
             if (n and e.get('conditions', {}).get('ready') is True
                     and not e.get('conditions', {}).get('terminating', False)):

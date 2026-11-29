@@ -16,6 +16,13 @@ class Reconciliation(unittest.TestCase):
     def records(self, resources=None, gateways=None):
         a=c.authorized_addresses(self.resources if resources is None else resources,self.nodes)
         return c.calculate(self.ing,self.svc,self.slices,self.nodes,a,{'ali-sas','worker'} if gateways is None else gateways,self.certs)[0].get('app.yhzone.top',[])
+    def test_null_endpoints_do_not_interrupt_other_services(self):
+        self.slices.append({
+            'metadata': {'namespace': 'test', 'labels': {'kubernetes.io/service-name': 'idle'}},
+            'endpoints': None,
+        })
+        self.assertEqual([record['recordType'] for record in self.records()], ['A', 'AAAA'])
+
     def test_explicit_ipv6_only(self):
         self.assertEqual([x['recordType'] for x in self.records()],['A','AAAA'])
         self.assertEqual([x['recordType'] for x in self.records(resources=[])],['A'])
