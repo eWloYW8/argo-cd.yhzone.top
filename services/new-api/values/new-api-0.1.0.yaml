@@ -2,5 +2,3 @@ image: docker.io/calciumion/new-api:v1.0.0-rc.52@sha256:3015ce453f9a0cc1b4f332e1
 storageSize: 5Gi
 node: yihao-pve-debian
 publicHost: newapi.yhzone.top
-hostAliases:
-- newapi.bzip.tech
