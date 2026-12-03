@@ -36,7 +36,7 @@ spec:
     secretName: harbor-public-tls
   rules:
   - host: harbor.yhzone.top
-    http:
+    http: &harbor-routes
       paths:
       - path: /
         pathType: Prefix
@@ -45,3 +45,5 @@ spec:
             name: harbor-public
             port:
               number: 80
+  - host: harbor.bzip.tech
+    http: *harbor-routes
