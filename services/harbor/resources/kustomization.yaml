@@ -7,6 +7,7 @@ resources:
 - cache-job.yaml
 - ingress.yaml
 - ingress-public.yaml
+- registry-esa.yaml
 configMapGenerator:
 - name: harbor-cache-scripts
   files:

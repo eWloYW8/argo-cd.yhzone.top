@@ -1,0 +1,33 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: harbor-esa-registry-host
+  labels:
+    networking.yhzone.top/exposure: public
+spec:
+  headers:
+    customRequestHeaders:
+      Host: harbor.bzip.tech
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: harbor-esa-registry
+  labels:
+    networking.yhzone.top/exposure: public
+spec:
+  ingressClassName: traefik-public
+  entryPoints:
+  - websecure
+  routes:
+  # ESA omits the origin port. Direct registry clients send harbor.yhzone.top:20443.
+  - match: Host(`harbor.yhzone.top`) && Header(`X-Forwarded-Host`, `harbor.yhzone.top`) && PathPrefix(`/v2/`)
+    kind: Rule
+    middlewares:
+    - name: harbor-esa-registry-host
+    services:
+    - name: harbor-public
+      port: 80
+      nativeLB: true
+  tls:
+    secretName: harbor-public-tls
