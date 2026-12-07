@@ -1,0 +1,3 @@
+image: ghcr.io/ewloyw8/neptune-charge@sha256:fc09804a926a01c40162b78eb0a693558786cc162328d297c22bcd21940393df
+publicHost: neptune.yhzone.top
+storageSize: 1Gi

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: neptune-charge
+type: application
+version: 0.1.0
+appVersion: ef4c42a
