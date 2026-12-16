@@ -7,6 +7,7 @@ resources:
 - yihao-pve-debian-ipv6.yaml
 - pc-ipv6.yaml
 - opiai20t-512-ipv6.yaml
+- opiai8t-108-ipv6.yaml
 - rbac.yaml
 - controller.yaml
 - opi5-ipv6.yaml
