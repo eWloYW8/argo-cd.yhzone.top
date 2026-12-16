@@ -18,6 +18,7 @@ spec:
       serviceAccountName: public-network-controller
       nodeSelector:
         node.yhzone.top/role: core
+        node-role.kubernetes.io/control-plane: 'true'
       containers:
       - name: controller
         image: docker.io/library/python:3.13.12-alpine

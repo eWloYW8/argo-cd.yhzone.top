@@ -115,6 +115,7 @@ resources:
     memory: 512Mi
 nodeSelector:
   node.yhzone.top/role: core
+  node-role.kubernetes.io/control-plane: 'true'
 tolerations: []
 affinity:
   podAntiAffinity:

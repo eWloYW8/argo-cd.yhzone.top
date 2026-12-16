@@ -150,6 +150,7 @@ containerSecurityContext:
     - ALL
 nodeSelector:
   node.yhzone.top/role: core
+  node-role.kubernetes.io/control-plane: 'true'
 affinity: {}
 tolerations: []
 topologySpreadConstraints: []

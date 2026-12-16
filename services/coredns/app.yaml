@@ -1,0 +1,8 @@
+name: coredns
+namespace: kube-system
+ignoreDifferences:
+- group: ''
+  kind: ConfigMap
+  name: coredns
+  jsonPointers:
+  - /data/NodeHosts

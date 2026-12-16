@@ -14,6 +14,9 @@ patches:
       path: /spec/template/spec/nodeSelector/node.yhzone.top~1role
       value: core
     - op: add
+      path: /spec/template/spec/nodeSelector/node-role.kubernetes.io~1control-plane
+      value: "true"
+    - op: add
       path: /spec/template/spec/containers/0/imagePullPolicy
       value: IfNotPresent
 - target:
