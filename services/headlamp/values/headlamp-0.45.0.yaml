@@ -1,5 +1,5 @@
 # Full defaults from upstream headlamp 0.45.0, with yihao overrides.
-replicaCount: 1
+replicaCount: 2
 image:
   registry: ghcr.io
   repository: headlamp-k8s/headlamp
@@ -116,7 +116,16 @@ resources:
 nodeSelector:
   node.yhzone.top/role: core
 tolerations: []
-affinity: {}
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 100
+      podAffinityTerm:
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: headlamp
+            app.kubernetes.io/instance: headlamp
+        topologyKey: kubernetes.io/hostname
 hostAliases: []
 topologySpreadConstraints: []
 priorityClassName: ''

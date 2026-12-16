@@ -88,7 +88,7 @@ resources:
   limits:
     memory: 256Mi
 nodeSelector:
-  kubernetes.io/hostname: yihao-pve-debian
+  node.yhzone.top/role: core
 affinity: {}
 topologySpreadConstraints: []
 tolerations: []

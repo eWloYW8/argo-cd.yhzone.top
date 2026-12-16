@@ -1,0 +1,7 @@
+apiVersion: networking.yhzone.top/v1alpha1
+kind: NodePublicIPv6
+metadata:
+  name: pc
+spec:
+  address: 2408:8642:893:8093:d6d8:53ff:fe76:e4a9
+  enabled: true

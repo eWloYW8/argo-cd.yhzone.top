@@ -19,7 +19,7 @@ installCRDs: false
 crds:
   enabled: true
   keep: true
-replicaCount: 1
+replicaCount: 2
 strategy: {}
 podDisruptionBudget:
   enabled: false
@@ -87,7 +87,17 @@ networkPolicy:
     - port: 6443
       protocol: TCP
 ingressShim: {}
-affinity: {}
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 100
+      podAffinityTerm:
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: cert-manager
+            app.kubernetes.io/instance: cert-manager
+            app.kubernetes.io/component: controller
+        topologyKey: kubernetes.io/hostname
 runtimeClassName: ''
 tolerations: []
 topologySpreadConstraints: []
@@ -120,7 +130,7 @@ prometheus:
     honorLabels: false
     endpointAdditionalProperties: {}
 webhook:
-  replicaCount: 1
+  replicaCount: 2
   timeoutSeconds: 30
   config: {}
   strategy: {}
@@ -163,7 +173,17 @@ webhook:
     timeoutSeconds: 1
   nodeSelector:
     kubernetes.io/os: linux
-  affinity: {}
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: cert-manager
+              app.kubernetes.io/instance: cert-manager
+              app.kubernetes.io/component: webhook
+          topologyKey: kubernetes.io/hostname
   runtimeClassName: ''
   tolerations: []
   topologySpreadConstraints: []
@@ -212,7 +232,7 @@ webhook:
   apiserverClientCertSubjects: ''
 cainjector:
   enabled: true
-  replicaCount: 1
+  replicaCount: 2
   config: {}
   strategy: {}
   securityContext:
@@ -251,7 +271,17 @@ cainjector:
   resources: {}
   nodeSelector:
     kubernetes.io/os: linux
-  affinity: {}
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: cert-manager
+              app.kubernetes.io/instance: cert-manager
+              app.kubernetes.io/component: cainjector
+          topologyKey: kubernetes.io/hostname
   runtimeClassName: ''
   tolerations: []
   topologySpreadConstraints: []

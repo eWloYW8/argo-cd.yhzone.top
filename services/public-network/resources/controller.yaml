@@ -17,7 +17,7 @@ spec:
     spec:
       serviceAccountName: public-network-controller
       nodeSelector:
-        kubernetes.io/hostname: yihao-pve-debian
+        node.yhzone.top/role: core
       containers:
       - name: controller
         image: docker.io/library/python:3.13.12-alpine

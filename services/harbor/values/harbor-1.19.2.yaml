@@ -226,7 +226,7 @@ nginx:
     tag: v2.15.2
   serviceAccountName: ''
   automountServiceAccountToken: false
-  replicas: 1
+  replicas: 2
   podDisruptionBudget:
     enabled: false
     minAvailable: 1
@@ -235,7 +235,17 @@ nginx:
   nodeSelector:
     node.yhzone.top/role: core
   tolerations: []
-  affinity: {}
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchLabels:
+              app: harbor
+              component: nginx
+              release: harbor
+          topologyKey: kubernetes.io/hostname
   topologySpreadConstraints: []
   podAnnotations: {}
   podLabels: {}
@@ -258,7 +268,7 @@ portal:
     tag: v2.15.2
   serviceAccountName: ''
   automountServiceAccountToken: false
-  replicas: 1
+  replicas: 2
   podDisruptionBudget:
     enabled: false
     minAvailable: 1
@@ -267,7 +277,17 @@ portal:
   nodeSelector:
     node.yhzone.top/role: core
   tolerations: []
-  affinity: {}
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchLabels:
+              app: harbor
+              component: portal
+              release: harbor
+          topologyKey: kubernetes.io/hostname
   topologySpreadConstraints: []
   podAnnotations: {}
   podLabels: {}
@@ -292,7 +312,7 @@ core:
     tag: v2.15.2
   serviceAccountName: ''
   automountServiceAccountToken: false
-  replicas: 1
+  replicas: 2
   podDisruptionBudget:
     enabled: false
     minAvailable: 1
@@ -320,7 +340,17 @@ core:
   nodeSelector:
     node.yhzone.top/role: core
   tolerations: []
-  affinity: {}
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchLabels:
+              app: harbor
+              component: core
+              release: harbor
+          topologyKey: kubernetes.io/hostname
   topologySpreadConstraints: []
   podAnnotations: {}
   podLabels: {}
