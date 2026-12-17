@@ -4,5 +4,4 @@ hosts:
   internal: neverrun.k8s.yhzone.top
   public: neverrun.yhzone.top
 publicBasicAuth:
-  enabled: true
-  secretName: public-basic-auth
+  enabled: false
