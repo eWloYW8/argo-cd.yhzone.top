@@ -30,6 +30,21 @@ data:
           health_check 5s
         }
     }
+    zju.edu.cn:53 {
+        errors
+        cache 30
+        forward . 10.10.2.21 10.10.0.21
+    }
+    clusters.zjusct.io:53 {
+        errors
+        cache 30
+        forward . 172.25.4.254
+    }
+    zjusct.io:53 {
+        errors
+        cache 30
+        forward . 10.10.2.21 10.10.0.21
+    }
     import /etc/coredns/custom/*.server
 ---
 apiVersion: apps/v1
